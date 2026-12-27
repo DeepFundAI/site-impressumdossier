@@ -1,0 +1,23 @@
+ImpressumDossier Local v1.0.1 -- Third-Party Software Notices
+=============================================================
+Copyright (c) 2026 DeepFundAI. Original Work. All Rights Reserved.
+
+1. pdf-lib (v1.17.1)
+   - Website: https://pdf-lib.js.org/
+   - License: MIT License (see vendor/pdf-lib-LICENSE.txt)
+   - File: vendor/pdf-lib.min.js (unmodified official UMD bundle)
+   - SHA-256: 0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f
+   - Usage: 100% local client-side A4 EN/DE PDF dossier generation inside
+     the browser and MV3 extension side panel with zero cloud uploads.
+
+2. Legal & Artwork Boundary Notice
+   - ImpressumDossier Local is an independent local DOM and citation
+     technical pre-check QA tool for DACH/German storefront pages covering
+     Sec. 5 DDG (replacing Sec. 5 TMG), Regulation (EU) 2024/3228 (EU ODR repeal
+     effective 2025-07-20), Sec. 3-6 PAngV (total price, VAT, shipping link,
+     Grundpreis base units), Sec. 27a UStG (USt-IdNr.), and Sec. 36 VSBG.
+   - Technical DOM & citation pre-check QA only -- does NOT constitute legal
+     advice under the German Legal Services Act (RDG).
+   - Nur technische DOM- und Zitat-Vorpruefung (QA) -- keine Rechtsberatung
+     im Sinne des Rechtsdienstleistungsgesetzes (RDG).
+   - All bundled UI icons are original neutral geometric marks.

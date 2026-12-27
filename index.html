@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
+  <title>ImpressumDossier Local — DACH § 5 DDG, EU ODR &amp; PAngV QA</title>
+  <meta name="description" content="100% local Chrome &amp; Edge MV3 DOM pre-check for German § 5 DDG (vs. repealed § 5 TMG), repealed EU ODR links (Reg. (EU) 2024/3228), USt-IdNr., and §§ 3-6 PAngV Grundpreis with EN/DE white-label PDF &amp; CSV.">
+  <meta property="og:title" content="ImpressumDossier Local — DACH § 5 DDG, EU ODR &amp; PAngV QA">
+  <meta property="og:description" content="Flag obsolete § 5 TMG citations, repealed ec.europa.eu/consumers/odr links, invalid USt-IdNr., and missing inkl. MwSt. / Grundpreis locally with EN/DE white-label PDF &amp; CSV.">
+  <meta property="og:image" content="https://deepfundai.github.io/site-impressumdossier/og-cover.jpg">
+  <meta property="og:url" content="https://deepfundai.github.io/site-impressumdossier/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./favicon.ico">
+  <link rel="stylesheet" href="./site.css">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./"><span class="brand-dot"></span>ImpressumDossier Local</a>
+      <nav class="nav-links">
+        <a class="active" href="./">Interactive Workbench</a>
+        <a href="./ddg-pangv-guide/">DDG / ODR / PAngV Guide</a>
+        <a href="./install/">Install Extension</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="pill">100% LOCAL MV3 &middot; ZERO CLOUD UPLOAD &middot; CONNECT-SRC 'NONE'</span>
+      <h1>DACH <code>&sect; 5 DDG</code>, <code>EU ODR</code> &amp; <code>PAngV</code> Storefront Auditor</h1>
+      <p>Run 12 deterministic frontend DOM checks across German &amp; DACH e-commerce storefronts: catch repealed <code>&sect; 5 TMG</code> citations, dead <code>ec.europa.eu/consumers/odr</code> links (<code>Reg. (EU) 2024/3228</code>, discontinued 2025-07-20), invalid <code>USt-IdNr.</code>, and <code>&sect;&sect; 3&ndash;6 PAngV</code> VAT/shipping/<code>1 kg / 1 l</code> Grundpreis gaps &mdash; exporting EN/DE white-label PDF &amp; UTF-8 BOM CSV 100% locally.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#workbench">Try Interactive Workbench</a>
+        <a class="btn" href="./install/">Install Local MV3 Extension</a>
+        <a class="btn" href="./ddg-pangv-guide/">Read DDG / PAngV Guide</a>
+      </div>
+      <div class="notice-banner">
+        <strong>Mandatory Legal Boundary (RDG):</strong> Technical DOM &amp; citation pre-check QA only &mdash; does not constitute legal advice under the German Legal Services Act (RDG). / Nur technische DOM- und Zitat-Vorpr&uuml;fung (QA) &mdash; keine Rechtsberatung im Sinne des RDG.
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section id="workbench" class="card">
+      <h2>Interactive Local DACH Storefront Workbench (5-Page Sample)</h2>
+      <p class="sub">Switch report language (<code>EN</code> / <code>DE</code>) and audit profiles (<code>all_rules</code> / <code>ddg_impressum</code> / <code>odr_cleanup</code> / <code>pangv_pricing</code>), or import a JSON snapshot from the MV3 Side Panel. Zero outbound network calls.</p>
+      <div class="grid-3 mt-18">
+        <label class="field">Report Language (EN / DE)
+          <select id="wbReportLang">
+            <option value="en">English (EN)</option>
+            <option value="de">Deutsch (DE)</option>
+          </select>
+        </label>
+        <label class="field">Audit Profile (Live Rule Re-Evaluation)
+          <select id="wbAuditProfile">
+            <option value="all_rules">All DACH Rules (&sect; 5 DDG + EU ODR + PAngV + VSBG)</option>
+            <option value="ddg_impressum">&sect; 5 DDG Impressum, USt-IdNr. &amp; &sect; 36 VSBG</option>
+            <option value="odr_cleanup">Repealed EU ODR (2024/3228) &amp; &sect; 5 TMG Cleanup</option>
+            <option value="pangv_pricing">&sect;&sect; 3&ndash;6 PAngV Total Price, MwSt. &amp; Grundpreis</option>
+          </select>
+        </label>
+        <label class="field">Import Extension Snapshot JSON<input id="wbImportJson" type="file" accept=".json,application/json"></label>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="val" id="wbPages">0</div><div class="lbl">Audited Pages</div></div>
+        <div class="kpi"><div class="val" id="wbScore">0</div><div class="lbl">Readiness Score</div></div>
+        <div class="kpi"><div class="val" id="wbCritical">0</div><div class="lbl">Critical Findings</div></div>
+        <div class="kpi"><div class="val" id="wbFindings">0</div><div class="lbl">Total Findings</div></div>
+        <div class="kpi"><div class="val" id="wbTierCap">0 / 0</div><div class="lbl">Pages in PDF</div></div>
+      </div>
+      <div class="controls-row">
+        <label><input type="checkbox" id="wbAgencyToggle"> <strong>Preview Agency White-Label Tier</strong> (All pages, unwatermarked EN/DE PDF + UTF-8 BOM CSV)</label>
+      </div>
+      <div class="grid-2 mt-18">
+        <label class="field">Agency / QA Consultancy<input id="wbAgencyName" type="text" value="RheinBlick Digital QA GmbH" maxlength="80"></label>
+        <label class="field">Merchant / Client Storefront<input id="wbClientName" type="text" value="AlpenKaffee Kontor GmbH" maxlength="80"></label>
+        <label class="field">Lead QA Reviewer<input id="wbAuditorName" type="text" value="Hannah Becker, DACH QA" maxlength="60"></label>
+        <label class="field">Contact Email<input id="wbContactEmail" type="email" value="qa-desk@rheinblick.example.de" maxlength="100"></label>
+        <label class="field">Brand Primary Color (#RRGGBB)<input id="wbPrimaryHex" type="text" value="#0E5A6D" maxlength="7"></label>
+      </div>
+      <div class="controls-row mt-18">
+        <label class="field">Optional Team Logo (PNG/JPEG, &le; 250 KB)<input id="wbLogoFile" type="file" accept="image/png,image/jpeg"></label>
+        <span id="wbLogoName" class="sub"></span>
+        <button id="wbRemoveLogo" class="btn hidden" type="button">Remove Logo</button>
+      </div>
+      <div id="wbBrandErrors" class="status err hidden"></div>
+      <div class="controls-row mt-18">
+        <button id="wbDownloadPdf" class="btn btn-primary" type="button">Export EN/DE PDF Dossier</button>
+        <button id="wbDownloadPageCsv" class="btn btn-amber" type="button">Export Page Matrix CSV</button>
+        <button id="wbDownloadRemCsv" class="btn" type="button">Export Remediation Register CSV</button>
+      </div>
+      <div id="wbStatus" class="status">Ready. Select Free Preview (first 3 pages) or enable Agency White-Label Preview above.</div>
+      <h3 class="mt-18">Offline &sect; 5 DDG / EU ODR / PAngV Rule &amp; Platform Lookup</h3>
+      <div class="controls-row"><input id="wbLookupInput" type="text" placeholder="Search rule or topic (e.g. IMP-02, TMG, ODR, Grundpreis, PAngV, USt-IdNr, VSBG, Shopware)..."></div>
+      <div id="wbLookupOutput" class="status">Type a rule code (IMP-01..IMP-12) or DACH topic to query the offline dictionary.</div>
+      <h3 class="mt-18">Audited Storefront Pages</h3>
+      <div id="wbPagesTable" class="table-wrap"></div>
+      <h3 class="mt-18">Deterministic Compliance Findings <span id="wbFindingsMeta" class="sub"></span></h3>
+      <div id="wbFindingsTable" class="table-wrap"></div>
+    </section>
+
+    <section class="card">
+      <h2>Scope Comparison &amp; Pricing Anchor (Pre-Launch v1.0.1)</h2>
+      <p class="sub"><strong>Transparent boundary vs. ImprintSnap:</strong> Free CRM utilities like ImprintSnap focus on company contact extraction &amp; external VIES lookups. ImpressumDossier Local runs 100% offline to audit repealed <code>&sect; 5 TMG</code> / EU ODR citations, validate <code>&sect;&sect; 3&ndash;6 PAngV</code> VAT/shipping/Grundpreis rules, and export client-ready EN/DE white-label PDF &amp; CSV dossiers.</p>
+      <div class="grid-3 mt-18">
+        <div class="card"><h3>Free Preview</h3><p class="sub">First 3 audited pages, watermarked EN/DE PDF report, full on-screen findings, CSV locked.</p></div>
+        <div class="card"><h3>Shop Owner Solo &middot; $29 one-time</h3><p class="sub">Unlimited local storefront pages, clean unwatermarked EN/DE PDF &amp; UTF-8 BOM CSV. Checkout disabled in v1.0.1 pre-launch.</p></div>
+        <div class="card"><h3>DACH Agency White-Label &middot; $49 one-time</h3><p class="sub">Custom team/client/reviewer branding, PNG/JPEG logo + Remove Logo, unlimited batches. Checkout disabled in v1.0.1 pre-launch.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div>ImpressumDossier Local v1.0.1 &middot; Technical DOM Pre-Check Only &middot; Does NOT constitute legal advice under RDG / Keine Rechtsberatung (RDG).</div>
+      <div class="footer-copy">&copy; 2026 DeepFundAI &middot; Original Work. All Rights Reserved. Unauthorized mirroring, scraping, re-uploading, or redistribution is prohibited.</div>
+    </div>
+  </footer>
+  <script src="./vendor/pdf-lib.min.js"></script>
+  <script type="module" src="./site.js"></script>
+</body>
+</html>

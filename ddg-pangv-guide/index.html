@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
+  <title>DACH § 5 DDG, EU ODR &amp; PAngV Reference Guide | ImpressumDossier Local</title>
+  <meta name="description" content="Technical DOM pre-check guide for German § 5 DDG (vs. repealed § 5 TMG), repealed EU ODR links (Reg. (EU) 2024/3228), §§ 3-6 PAngV Grundpreis, USt-IdNr., and § 36 VSBG.">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="../"><span class="brand-dot"></span>ImpressumDossier Local</a>
+      <nav class="nav-links">
+        <a href="../">Interactive Workbench</a>
+        <a class="active" href="./">DDG / ODR / PAngV Guide</a>
+        <a href="../install/">Install Extension</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="pill">STATUTORY TECHNICAL REFERENCE &middot; IMP-01 THROUGH IMP-12</span>
+      <h1>DACH <code>&sect; 5 DDG</code>, <code>EU ODR</code> &amp; <code>PAngV</code> Pre-Check Guide</h1>
+      <p>Deterministic frontend DOM signals mapped to German Digitale-Dienste-Gesetz (<code>&sect; 5 DDG</code>), Regulation (EU) <code>2024/3228</code> (EU ODR shutdown on 2025-07-20), <code>&sect;&sect; 3&ndash;6 PAngV</code>, <code>&sect; 27a UStG</code>, and <code>&sect; 36 VSBG</code>.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="../">Open Live Workbench</a>
+        <a class="btn" href="../install/">Install MV3 Extension</a>
+      </div>
+      <div class="notice-banner">
+        <strong>RDG Legal Boundary:</strong> Technical DOM &amp; citation pre-check QA only &mdash; does not constitute legal advice under the German Legal Services Act (RDG). / Nur technische DOM- und Zitat-Vorpr&uuml;fung (QA) &mdash; keine Rechtsberatung (RDG).
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>12 Deterministic Rules (<code>IMP-01</code> &ndash; <code>IMP-12</code>)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Rule</th><th>Severity</th><th>Statutory Anchor</th><th>Frontend Technical Check &amp; False-Positive Guard</th></tr></thead>
+          <tbody>
+            <tr><td><code>IMP-01</code></td><td><span class="tag tag-high">HIGH</span></td><td>&sect; 5 Abs. 1 DDG</td><td>Checks reachable, visible Impressum navigation link; catches <code>visibility:collapse</code> / placeholder hrefs while exempting redundant footer links when a clear primary link exists.</td></tr>
+            <tr><td><code>IMP-02</code></td><td><span class="tag tag-high">HIGH</span></td><td>&sect; 5 DDG (2024-05-14)</td><td>Flags active citations of repealed <code>&sect; 5 TMG</code>; exempts historical migration notes such as <code>&sect; 5 DDG (fr&uuml;her &sect; 5 TMG)</code>.</td></tr>
+            <tr><td><code>IMP-03</code></td><td><span class="tag tag-critical">CRITICAL</span></td><td>Reg. (EU) 2024/3228</td><td>Flags live <code>ec.europa.eu/consumers/odr</code> links &amp; active ODR clauses after the 2025-07-20 permanent shutdown; exempts neutral closure text with no active link.</td></tr>
+            <tr><td><code>IMP-04</code></td><td><span class="tag tag-critical">CRITICAL</span></td><td>&sect; 5 Abs. 1 Nr. 1 DDG</td><td>Verifies legal entity/name &amp; summonable physical street address on Impressum pages; flags Postfach / P.O. Box-only entries.</td></tr>
+            <tr><td><code>IMP-05</code></td><td><span class="tag tag-high">HIGH</span></td><td>&sect; 5 Abs. 1 Nr. 2 DDG</td><td>Checks e-mail address plus a second rapid electronic contact channel (phone or interactive contact form).</td></tr>
+            <tr><td><code>IMP-06</code></td><td><span class="tag tag-high">HIGH</span></td><td>&sect; 5 Abs. 1 Nr. 6 DDG / &sect; 27a UStG</td><td>Validates DACH VAT ID syntax (<code>DE[0-9]{9}</code>, <code>ATU[0-9]{8}</code>, <code>CHE-xxx.xxx.xxx</code>) and blocks placeholders (<code>DE000000000</code>, <code>DE123456789</code>).</td></tr>
+            <tr><td><code>IMP-07</code></td><td><span class="tag tag-medium">MEDIUM</span></td><td>&sect; 5 Abs. 1 Nr. 1 &amp; 4 DDG</td><td>Checks corporate representative (Gesch&auml;ftsf&uuml;hrer/Vorstand) and commercial register (Amtsgericht/HRB/HRA) when corporate legal form is stated.</td></tr>
+            <tr><td><code>IMP-08</code></td><td><span class="tag tag-high">HIGH</span></td><td>&sect; 3 &amp; &sect; 6 Abs. 1 Nr. 1 PAngV</td><td>Checks B2C consumer prices for <code>inkl. MwSt.</code> / <code>&sect; 19 UStG</code> notice; exempts B2B-only storefronts (<code>nur f&uuml;r Gewerbetreibende</code>) and zero-price pages.</td></tr>
+            <tr><td><code>IMP-09</code></td><td><span class="tag tag-high">HIGH</span></td><td>&sect; 6 Abs. 1 Nr. 2 PAngV</td><td>Checks B2C product/checkout pages for free shipping, explicit shipping fee, or working shipping cost link (<code>zzgl. Versandkosten</code>).</td></tr>
+            <tr><td><code>IMP-10</code></td><td><span class="tag tag-high">HIGH</span></td><td>&sect; 4 &amp; &sect; 5 PAngV (2022-05-28)</td><td>Checks net-weight/volume B2C items for unified <code>1 kg / 1 l</code> Grundpreis and flags abolished <code>100 g / 100 ml</code> units; ignores spec-table shipping weights/dimensions.</td></tr>
+            <tr><td><code>IMP-11</code></td><td><span class="tag tag-medium">MEDIUM</span></td><td>&sect; 36 VSBG</td><td>Checks consumer arbitration willingness statement on Impressum pages (distinct from repealed EU ODR).</td></tr>
+            <tr><td><code>IMP-12</code></td><td><span class="tag tag-high">HIGH</span></td><td>&sect; 5 DDG / &sect; 6 PAngV</td><td>Reports same-origin HTTP 4xx/5xx or status 0 fetch failures on linked Impressum, shipping, or storefront pages across all profiles.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Transparent Differentiation vs. ImprintSnap</h2>
+      <p class="sub">Free browser utilities such as <strong>ImprintSnap</strong> focus on CRM company metadata extraction and external VIES lookups. <strong>ImpressumDossier Local</strong> is an offline Abmahnung-risk QA auditor: it flags obsolete <code>&sect; 5 TMG</code> citations, repealed <code>ec.europa.eu/consumers/odr</code> links, and <code>&sect;&sect; 3&ndash;6 PAngV</code> VAT/shipping/Grundpreis defects, and generates client-ready EN/DE white-label PDF &amp; UTF-8 BOM CSV dossiers with zero external requests.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>ImpressumDossier Local v1.0.1 &middot; Technical DOM Pre-Check Only &middot; Keine Rechtsberatung (RDG).</div>
+      <div class="footer-copy">&copy; 2026 DeepFundAI &middot; Original Work. All Rights Reserved. Unauthorized mirroring, scraping, re-uploading, or redistribution is prohibited.</div>
+    </div>
+  </footer>
+</body>
+</html>

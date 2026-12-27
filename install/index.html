@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
+  <title>Install ImpressumDossier Local MV3 Extension</title>
+  <meta name="description" content="Install ImpressumDossier Local v1.0.1 for Chrome &amp; Edge: 100% local DACH § 5 DDG, repealed EU ODR &amp; PAngV DOM pre-check extension with zero host_permissions.">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="../"><span class="brand-dot"></span>ImpressumDossier Local</a>
+      <nav class="nav-links">
+        <a href="../">Interactive Workbench</a>
+        <a href="../ddg-pangv-guide/">DDG / ODR / PAngV Guide</a>
+        <a class="active" href="./">Install Extension</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="pill">MV3 PRIVACY-FIRST &middot; ZERO DEFAULT HOST_PERMISSIONS &middot; CONNECT-SRC 'NONE'</span>
+      <h1>Install <code>ImpressumDossier Local v1.0.1</code></h1>
+      <p>Run 12 deterministic DACH storefront checks (&sect; 5 DDG, repealed EU ODR, &sect;&sect; 3&ndash;6 PAngV, USt-IdNr., &sect; 36 VSBG) directly inside your Chrome or Edge Side Panel with zero cloud upload.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="../">Open Live Workbench</a>
+        <a class="btn" href="../ddg-pangv-guide/">Read DDG / PAngV Guide</a>
+      </div>
+      <div class="notice-banner">
+        <strong>Pre-Launch Status (v1.0.1):</strong> Chrome Web Store submission &amp; checkout remain disabled (<code>storeSubmitted: false</code>, <code>salesEnabled: false</code>). Local unpacked installation is documented below.
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>Local Unpacked Installation (Chrome &amp; Edge)</h2>
+      <ol>
+        <li>Extract <code>impressumdossier-local-v1.0.1-store.zip</code> into a permanent local directory.</li>
+        <li>Open <code>chrome://extensions</code> (or <code>edge://extensions</code>) and enable <strong>Developer mode</strong>.</li>
+        <li>Click <strong>Load unpacked</strong> and select the extracted folder containing <code>manifest.json</code>.</li>
+        <li>Navigate to any DACH/German storefront, Impressum, product, or checkout page and click the <strong>ImpressumDossier Local</strong> toolbar icon to open the Side Panel.</li>
+        <li>Select report language (<code>EN</code> / <code>DE</code>) and audit profile (<code>all_rules</code>, <code>ddg_impressum</code>, <code>odr_cleanup</code>, <code>pangv_pricing</code>), then click <strong>Scan Active Page</strong>.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Minimal Permission &amp; Security Guarantees</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Zero Default <code>host_permissions</code></h3>
+          <p class="sub">The store manifest requests only <code>activeTab</code>, <code>scripting</code>, <code>sidePanel</code>, and <code>storage</code>. Scanning linked pages on the same domain uses optional single-origin access that can be revoked in 1 click.</p>
+        </div>
+        <div class="card">
+          <h3>Strict <code>connect-src 'none'</code></h3>
+          <p class="sub">Extension pages and this static workbench enforce <code>connect-src 'none'</code>. All DOM inspection, PII redaction, PDF synthesis (<code>pdf-lib</code>), and UTF-8 BOM CSV exports execute 100% locally in your browser.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Mandatory Legal Boundary (RDG)</h2>
+      <p class="sub"><strong>EN:</strong> Technical DOM &amp; citation pre-check QA only &mdash; does not constitute legal advice under the German Legal Services Act (RDG). Not affiliated with any German ministry, court, or EU authority.</p>
+      <p class="sub"><strong>DE:</strong> Nur technische DOM- und Zitat-Vorpr&uuml;fung (QA) &mdash; keine Rechtsberatung im Sinne des Rechtsdienstleistungsgesetzes (RDG). Keine amtliche Beh&ouml;rdenpr&uuml;fung.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>ImpressumDossier Local v1.0.1 &middot; Technical DOM Pre-Check Only &middot; Keine Rechtsberatung (RDG).</div>
+      <div class="footer-copy">&copy; 2026 DeepFundAI &middot; Original Work. All Rights Reserved. Unauthorized mirroring, scraping, re-uploading, or redistribution is prohibited.</div>
+    </div>
+  </footer>
+</body>
+</html>

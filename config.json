@@ -1,0 +1,12 @@
+{
+  "productName": "ImpressumDossier Local",
+  "version": "1.0.1",
+  "market": "GLOBAL",
+  "hostingTrack": "track-a-github-pages",
+  "githubPagesUrl": "https://deepfundai.github.io/site-impressumdossier/",
+  "prodUrlReserved": "https://impressumdossier.deepfundai.com/",
+  "copyrightNotice": "© 2026 DeepFundAI · Original Work. All Rights Reserved.",
+  "salesEnabled": false,
+  "checkoutEnabled": false,
+  "storeSubmitted": false
+}
